@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D puzzles - CI6002 Individual Blog</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="top"><div class="bar">
+<a class="brand" href="index.html">CI6002 Blog</a>
+<nav>
+<a href="index.html">Home</a>
+<a href="meetings.html">Team meetings</a>
+<details><summary>Development entries &#9662;</summary><div class="drop"><a href="pickup.html">Item pickup and inventory</a><a href="collisions.html">Collisions and map boundary</a><a href="dialogue-skip.html">Skipping long dialogues</a><a href="puzzles.html">3D puzzles</a><a href="sounds.html">Sound effects and sparkles</a></div></details>
+<a href="videos.html">Videos</a>
+<a href="final-reflection.html">Final reflection</a>
+</nav>
+</div></div>
+<div class="page-head"><div class="inner">
+<h1>3D puzzles</h1>
+<div class="chips"><span>Work done: 18 December 2026</span><span>Entry written: 18 December 2026</span></div>
+</div></div>
+<main>
+<div class="note">This entry was written on 18 December 2026, after the work was done. The work itself can be checked against the commit dates in the team's GitHub repository.</div>
+<div class="star"><div class="letter">S</div><div><h3>Situation</h3><p>Our team lead suggested adding some basic puzzles to the game. From our earlier talks about this, we meant real puzzles: a 3D object where you move pieces around.</p></div></div>
+<div class="star"><div class="letter">T</div><div><h3>Task</h3><p>Build one puzzle that can be placed anywhere on the map, in two versions: a jigsaw and sliding tiles. We had not decided what should happen when a puzzle is solved, so it had to be flexible.</p></div></div>
+<div class="star"><div class="letter">A</div><div><h3>Action</h3><p>I made a branch called <b>puzzle</b> from the latest main. A PuzzleStation scene on the map opens a 3D table when the player presses E. In the jigsaw, the pieces are dragged with the mouse and they only snap into place when they are close to the right spot. In the sliding puzzle, a tile next to the gap is moved with a click or the arrow keys, and the shuffle always starts from the finished picture, so it can always be solved.</p><p>Because we had not decided what the reward is, a solved puzzle can add an item to the journal, play a dialogue, send a signal that anything can listen to, or all of these. I drew a placeholder picture myself.</p><p>I tested both puzzles with a script that plays them with simulated mouse and keyboard input, including a wrong drop, leaving with Esc and opening the puzzle again. It found one real bug, where the table camera was placed in the wrong coordinates, which I fixed.</p></div></div>
+<div class="star"><div class="letter">R</div><div><h3>Result</h3><p>Both puzzles work and there are two examples near the start of the cemetery. The branch is waiting for feedback from the team, and the picture and the reward are placeholders until we decide what they should be.</p></div></div>
+<h2>Screenshots</h2>
+<div class="pair"><figure><a href="assets/img/puzzle-stone.jpg"><img src="assets/img/puzzle-stone.jpg" alt="The puzzle stone on the map, with the prompt when the player stands next to it." loading="lazy"></a><figcaption>The puzzle stone on the map, with the prompt when the player stands next to it.</figcaption></figure><figure><a href="assets/img/puzzle-jigsaw-start.jpg"><img src="assets/img/puzzle-jigsaw-start.jpg" alt="The jigsaw table: the pieces are loose around the board." loading="lazy"></a><figcaption>The jigsaw table: the pieces are loose around the board.</figcaption></figure><figure><a href="assets/img/puzzle-jigsaw-half.jpg"><img src="assets/img/puzzle-jigsaw-half.jpg" alt="Half way through: placed pieces snap into position, the counter shows 5 of 9." loading="lazy"></a><figcaption>Half way through: placed pieces snap into position, the counter shows 5 of 9.</figcaption></figure><figure><a href="assets/img/puzzle-jigsaw-solved.jpg"><img src="assets/img/puzzle-jigsaw-solved.jpg" alt="Solved: the reward is added to the journal." loading="lazy"></a><figcaption>Solved: the reward is added to the journal.</figcaption></figure><figure><a href="assets/img/puzzle-journal.jpg"><img src="assets/img/puzzle-journal.jpg" alt="The reward, the Moon Charm, in the journal next to the dagger." loading="lazy"></a><figcaption>The reward, the Moon Charm, in the journal next to the dagger.</figcaption></figure><figure><a href="assets/img/puzzle-sliding-start.jpg"><img src="assets/img/puzzle-sliding-start.jpg" alt="The sliding puzzle after the shuffle." loading="lazy"></a><figcaption>The sliding puzzle after the shuffle.</figcaption></figure><figure><a href="assets/img/puzzle-sliding-half.jpg"><img src="assets/img/puzzle-sliding-half.jpg" alt="Half way through the sliding puzzle." loading="lazy"></a><figcaption>Half way through the sliding puzzle.</figcaption></figure><figure><a href="assets/img/puzzle-sliding-solved.jpg"><img src="assets/img/puzzle-sliding-solved.jpg" alt="Solved, and the missing corner piece appears." loading="lazy"></a><figcaption>Solved, and the missing corner piece appears.</figcaption></figure></div>
+<h2>Code</h2>
+<p>What can be set in the Inspector for each puzzle (Scripts/puzzle_station.gd):</p>
+<pre><code>@export var puzzle_id: String = &quot;&quot;
+@export_enum(&quot;Jigsaw&quot;, &quot;Sliding&quot;) var mode: int = 0
+@export var picture: Texture2D
+@export_range(2, 5) var columns: int = 3
+@export_range(2, 5) var rows: int = 3
+
+@export_group(&quot;When Solved&quot;)
+@export var solved_dialogue: DialogueResource
+@export var reward_item_id: String = &quot;&quot;</code></pre>
+<div class="links"><h3>Links</h3><ul><li><a href="https://github.com/LynberryGames/adtd/commit/71785ca2c407701bac4bb448352648b9780ef3ae">Commit 71785ca, 18 Dec 2026, 13:50</a></li><li><a href="https://github.com/LynberryGames/adtd/tree/puzzle">Branch: puzzle</a></li></ul></div>
+<div class="pager"><a href="dialogue-skip.html">&larr; Skipping long dialogues</a><a href="sounds.html">Sound effects and sparkles &rarr;</a></div>
+</main>
+<footer>Individual blog for CI6002 &middot; Volodymyr Cherepovskyi &middot; ADTD group project</footer>
+</body>
+</html>

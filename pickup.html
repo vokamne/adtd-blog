@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Item pickup and inventory - CI6002 Individual Blog</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="top"><div class="bar">
+<a class="brand" href="index.html">CI6002 Blog</a>
+<nav>
+<a href="index.html">Home</a>
+<a href="meetings.html">Team meetings</a>
+<details><summary>Development entries &#9662;</summary><div class="drop"><a href="pickup.html">Item pickup and inventory</a><a href="collisions.html">Collisions and map boundary</a><a href="dialogue-skip.html">Skipping long dialogues</a><a href="puzzles.html">3D puzzles</a><a href="sounds.html">Sound effects and sparkles</a></div></details>
+<a href="videos.html">Videos</a>
+<a href="final-reflection.html">Final reflection</a>
+</nav>
+</div></div>
+<div class="page-head"><div class="inner">
+<h1>Item pickup and inventory</h1>
+<div class="chips"><span>Work done: 16 December 2026</span><span>Entry written: 18 December 2026</span></div>
+</div></div>
+<main>
+<div class="note">This entry was written on 18 December 2026, after the work was done. The work itself can be checked against the commit dates in the team's GitHub repository.</div>
+<div class="star"><div class="letter">S</div><div><h3>Situation</h3><p>At the start of this week our prototype had a story with items in it, like the dagger, but you could not actually pick anything up. Our team lead (lynberry) asked for one system that works for any object in the game, so that we could place different items around the map without writing new code each time.</p></div></div>
+<div class="star"><div class="letter">T</div><div><h3>Task</h3><p>Build it once and make it reusable. An item lies on the ground, the player walks up and presses E, a dialogue opens with text about the item, and the player chooses <b>Pick up</b> or <b>Leave</b>. If they pick it up, the game remembers it and the item disappears from the map. The game also needs a way to check later if an item was picked up. A list of collected items was a bonus. I also had to work in my own branch so I would not touch the lead's code.</p></div></div>
+<div class="star"><div class="letter">A</div><div><h3>Action</h3><p>First I looked through the project files to see what I was working with. The dialogue plugin turned out to be Dialogue Manager by Nathan Hoad (version 4.2.0), and the player walks on a tile grid. Then I made a branch called <b>inventory-system</b>.</p><p>I wrote an Inventory script that remembers collected items (<code>add_item()</code> and <code>has_item()</code>), a reusable PickupItem scene where the item ID, name, picture and dialogue are set in the Inspector, a list of items on the I key, and three example items, each with its own dialogue. I also made sure a collected item does not come back when you leave a scene and return.</p><p>To test it I wrote a script that plays the game by itself with simulated key presses, and I checked screenshots like the ones below.</p></div></div>
+<div class="star"><div class="letter">R</div><div><h3>Result</h3><p>It worked the way we asked. Our team lead merged it into main and then built it into a journal for notes and key items, so my inventory is now a real part of the game. The texts and pictures of my three example items are placeholders for now.</p></div></div>
+<h2>Screenshots</h2>
+<figure><a href="assets/img/pickup-prompt.jpg"><img src="assets/img/pickup-prompt.jpg" alt="Standing next to the dagger, the prompt appears (and the item sparkles, which I added later)." loading="lazy"></a><figcaption>Standing next to the dagger, the prompt appears (and the item sparkles, which I added later).</figcaption></figure><figure><a href="assets/img/pickup-choice.jpg"><img src="assets/img/pickup-choice.jpg" alt="Pressing E opens a dialogue about the item with the Pick up / Leave choice." loading="lazy"></a><figcaption>Pressing E opens a dialogue about the item with the Pick up / Leave choice.</figcaption></figure><figure><a href="assets/img/pickup-journal.jpg"><img src="assets/img/pickup-journal.jpg" alt="After picking it up, the dagger is in the journal (our team lead built the journal on top of my inventory)." loading="lazy"></a><figcaption>After picking it up, the dagger is in the journal (our team lead built the journal on top of my inventory).</figcaption></figure>
+<h2>Code</h2>
+<p>The dialogue for an item (Dialogue/items/dagger.dialogue). The line <code>do pick_up()</code> is what stores the item:</p>
+<pre><code>- Pick up
+	do pick_up()
+	Viola: I had better take this with me.
+- Leave
+	Viola: Best not to touch it just yet.</code></pre>
+<div class="links"><h3>Links</h3><ul><li><a href="https://github.com/LynberryGames/adtd/commit/03ad735fcd568fc541226ad3fb66208552da157d">Commit 03ad735, 16 Dec 2026, 23:17</a></li><li><a href="https://github.com/LynberryGames/adtd/tree/inventory-system">Branch: inventory-system</a></li></ul></div>
+<div class="pager"><a href="index.html">&larr; All entries</a><a href="collisions.html">Collisions and map boundary &rarr;</a></div>
+</main>
+<footer>Individual blog for CI6002 &middot; Volodymyr Cherepovskyi &middot; ADTD group project</footer>
+</body>
+</html>
